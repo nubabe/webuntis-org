@@ -14,7 +14,7 @@ buildNpmPackage {
 
   src = ./.;
 
-  npmDepsHash = "sha256-yZ93g8ZEdkyJIHVEi2nbIKh4ot9+YvGNiW+HqQqQOd0=";
+  npmDepsHash = "sha256-pwe5+6ZmLe0H5KywzZxA9URtbMGfdux/iIbwAJ+qa6Y=";
 
   dontNpmBuild = true;
 
