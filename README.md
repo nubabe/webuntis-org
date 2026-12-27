@@ -111,6 +111,16 @@ in as `data/rules.json`. State (everything machine-managed:
 `timetable-snapshot.json`) defaults to `$XDG_STATE_HOME/webuntis-org` —
 override via `stateDir`.
 
+Org-ids are generated with a headless Emacs. `emacsPackage` defaults to
+`programs.emacs.package` if you enable `programs.emacs`, otherwise
+`pkgs.emacs`. If you install Emacs some other way (e.g. Doom via
+nix-doom-emacs-unstraightened), set it to the same package so a second
+Emacs isn't pulled in:
+
+```nix
+services.webuntis-org.emacsPackage = pkgs.emacs-pgtk;
+```
+
 Add the flake as an input:
 
 ```nix

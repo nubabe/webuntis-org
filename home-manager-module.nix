@@ -42,9 +42,20 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.callPackage ./package.nix { };
-      defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { }";
-      description = "The webuntis-org package to run.";
+      default = pkgs.callPackage ./package.nix { emacs = cfg.emacsPackage; };
+      defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { emacs = cfg.emacsPackage; }";
+      description = "The webuntis-org package to run. Setting this makes `emacsPackage` unused.";
+    };
+
+    emacsPackage = lib.mkOption {
+      type = lib.types.package;
+      default = if config.programs.emacs.enable then config.programs.emacs.package else pkgs.emacs;
+      defaultText = lib.literalExpression "if config.programs.emacs.enable then config.programs.emacs.package else pkgs.emacs";
+      example = lib.literalExpression "pkgs.emacs-pgtk";
+      description = ''
+        The Emacs used (headless) to generate org-ids. Set this to the Emacs
+        you already have installed to avoid pulling in a second one.
+      '';
     };
 
     rules = lib.mkOption {
